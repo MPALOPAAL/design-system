@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salv design system</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2d3c'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='18' fill='white' font-family='Georgia'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+
+<style>
+  .docs { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+  .docs-nav {
+    position: sticky; top: 0; height: 100vh; overflow: auto;
+    padding: 20px 16px 28px; background: #fff; border-right: 1px solid var(--color-border);
+  }
+  .docs-brand { display: flex; align-items: baseline; gap: 8px; color: var(--color-text); text-decoration: none; font-weight: 600; }
+  .docs-brand:hover { text-decoration: none; }
+  .docs-brand .brand-mark { font-size: 28px; }
+  .docs-kicker { margin: 14px 0 8px; color: var(--color-text-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .docs-nav a.jump { display: block; padding: 5px 8px; border-radius: 6px; color: var(--color-text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; }
+  .docs-nav a.jump:hover { background: var(--color-bg); color: var(--color-text); }
+  .docs-links { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 8px; }
+  .docs-main { padding: 32px 40px 80px; max-width: 1040px; }
+  .lede { max-width: 62ch; margin: 8px 0 18px; color: var(--color-text-secondary); font-size: 15px; }
+  .docs-main h2 { margin: 36px 0 8px; font-size: 22px; letter-spacing: -0.02em; }
+  .docs-main h3 { margin: 18px 0 8px; font-size: 15px; }
+  .docs-main p { margin: 0 0 10px; }
+  .swatches, .type-list, .space-list { display: grid; gap: 10px; }
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 12px 0 4px; }
+  .swatch { display: flex; gap: 10px; align-items: center; padding: 8px; background: #fff; border: 1px solid var(--color-border); border-radius: 10px; }
+  .swatch i { width: 42px; height: 42px; border-radius: 8px; border: 1px solid rgba(26,38,59,0.08); flex: none; }
+  .swatch b { display: block; font-size: 13px; }
+  .swatch code, .swatch span { display: block; color: var(--color-text-muted); font-size: 11px; }
+  .stage { margin: 12px 0; padding: 16px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px; }
+  .stage--plain { padding: 0; overflow: hidden; background: #fff; }
+  .snippet { margin: 0 0 8px; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; background: #22222e; }
+  .snippet__bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; color: #b7bcc8; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .snippet__bar button { height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: #454658; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .snippet pre { margin: 0; padding: 0 12px 12px; overflow: auto; color: #e8eaf2; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
+  .snippet code { font-family: inherit; }
+  .type-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--color-divider); }
+  .type-row code { color: var(--color-text-muted); font-size: 12px; }
+  .space-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+  .space-bar { height: 10px; border-radius: 99px; background: var(--color-primary); }
+  .radius-row, .shadow-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+  .radius-box, .shadow-box { width: 92px; height: 64px; background: #fff; border: 1px solid var(--color-border); display: grid; place-items: center; font-size: 12px; color: var(--color-text-secondary); }
+  .demo-sidebar { width: 260px; padding: 8px 0; border-radius: 12px; background: var(--color-sidebar); }
+  .row-gap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .shell-frame { height: 640px; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; }
+  .shell-frame iframe { width: 100%; height: 100%; border: 0; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .icon-grid div { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #fff; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-text); font-family: var(--font-mono); font-size: 12px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  .callout { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 4px; }
+  @media (max-width: 860px) {
+    .docs { grid-template-columns: 1fr; }
+    .docs-nav { position: relative; height: auto; border-right: 0; border-bottom: 1px solid var(--color-border); }
+    .docs-main { padding: 24px 16px 64px; }
+  }
+</style>
+
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol><symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></g></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol><symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol><symbol id="i-trend" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></g></symbol><symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></g></symbol><symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></g></symbol><symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></g></symbol><symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></g></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g></symbol><symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></g></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="8 5 19 12 8 19 8 5"/></g></symbol><symbol id="i-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></g></symbol><symbol id="i-message" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></g></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></g></symbol><symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></g></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></g></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></g></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></g></symbol><symbol id="i-arrow-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></g></symbol><symbol id="i-arrow-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></g></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></g></symbol><symbol id="i-scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></g></symbol></svg>
+
+<div class="docs">
+  <aside class="docs-nav">
+    <a class="docs-brand" href="#top"><span class="brand-mark">salv</span></a>
+    <div class="docs-links">
+      <a class="btn btn--primary" href="prototypes/alerts.html">Alerts prototype</a>
+      <a class="btn btn--secondary" href="prototypes/_template.html">Blank template</a>
+    </div>
+    <div class="docs-kicker">Foundations</div>
+    <a class="jump" href="#colors">Colors</a>
+    <a class="jump" href="#type">Typography</a>
+    <a class="jump" href="#space">Spacing, radius, shadow</a>
+    <a class="jump" href="#icons">Icons</a>
+    <div class="docs-kicker">Components</div>
+    <a class="jump" href="#shell">App shell</a>
+    <a class="jump" href="#buttons">Buttons</a>
+    <a class="jump" href="#tabs">Tabs</a>
+    <a class="jump" href="#controls">Segmented, fields, filters</a>
+    <a class="jump" href="#table">Data table</a>
+    <a class="jump" href="#badges">Status badges</a>
+    <a class="jump" href="#assignee">Assignee</a>
+    <a class="jump" href="#cards">Cards</a>
+    <a class="jump" href="#dropzone">Dropzone</a>
+    <a class="jump" href="#schema">Schema table</a>
+    <a class="jump" href="#empty">Empty state</a>
+  </aside>
+  <main class="docs-main" id="top">
+    <h1 class="page-title">Design system</h1>
+    <p class="lede">Tokens and components taken from the SendSmart compliance screens. Pages are static HTML and CSS, so a new prototype is a copied file you can open on GitHub Pages with no build.</p>
+    <div class="callout">
+      <a class="btn btn--primary" href="prototypes/alerts.html">Open the Alerts screen</a>
+      <a class="btn btn--secondary" href="prototypes/_template.html">Copy the blank shell</a>
+    </div>
+
+    <h2 id="colors">Colors</h2>
+    <p class="lede">Custom properties live in <code>tokens.css</code>. Badge fills are the pale chips; their text colors are the matching <code>*-fg</code> tokens.</p>
+    <div class="swatches"><div class="swatch"><i style="background:#2d2d3c"></i><div><b>Sidebar</b><code>--color-sidebar</code><span>#2d2d3c</span></div></div><div class="swatch"><i style="background:#454658"></i><div><b>Sidebar raised</b><code>--color-sidebar-raised</code><span>#454658</span></div></div><div class="swatch"><i style="background:#22222e"></i><div><b>Sidebar inset</b><code>--color-sidebar-inset</code><span>#22222e</span></div></div><div class="swatch"><i style="background:#f9fbfd"></i><div><b>Page background</b><code>--color-bg</code><span>#f9fbfd</span></div></div><div class="swatch"><i style="background:#ffffff"></i><div><b>Surface</b><code>--color-surface</code><span>#ffffff</span></div></div><div class="swatch"><i style="background:#e0e4eb"></i><div><b>Border</b><code>--color-border</code><span>#e0e4eb</span></div></div><div class="swatch"><i style="background:#d6dce7"></i><div><b>Border strong</b><code>--color-border-strong</code><span>#d6dce7</span></div></div><div class="swatch"><i style="background:#1a263b"></i><div><b>Text</b><code>--color-text</code><span>#1a263b</span></div></div><div class="swatch"><i style="background:#5f6777"></i><div><b>Text secondary</b><code>--color-text-secondary</code><span>#5f6777</span></div></div><div class="swatch"><i style="background:#8b93a1"></i><div><b>Text muted</b><code>--color-text-muted</code><span>#8b93a1</span></div></div><div class="swatch"><i style="background:#5078d7"></i><div><b>Primary / link</b><code>--color-primary</code><span>#5078d7</span></div></div><div class="swatch"><i style="background:#eaeffa"></i><div><b>New</b><code>--color-new-bg</code><span>#eaeffa</span></div></div><div class="swatch"><i style="background:#fdf3d9"></i><div><b>Pending</b><code>--color-pending-bg</code><span>#fdf3d9</span></div></div><div class="swatch"><i style="background:#e7f4ec"></i><div><b>Closed / completed</b><code>--color-closed-bg</code><span>#e7f4ec</span></div></div><div class="swatch"><i style="background:#f8e4e2"></i><div><b>Urgent</b><code>--color-urgent-bg</code><span>#f8e4e2</span></div></div><div class="swatch"><i style="background:#fdf3d9"></i><div><b>Errors</b><code>--color-errors-bg</code><span>#fdf3d9</span></div></div></div>
+
+    <h2 id="type">Typography</h2>
+    <p class="lede">Inter for UI text. Yellowtail stands in for the salv wordmark. Schema field names use a monospace face.</p>
+    <div class="type-row"><code>page title · 28/700</code><div class="page-title">Alerts</div></div>
+    <div class="type-row"><code>section · 18/600</code><div class="section-title" style="margin:0">Screening Flows</div></div>
+    <div class="type-row"><code>body · 14/400</code><div>Rows are validated against the Person schema.</div></div>
+    <div class="type-row"><code>kicker · 11/600</code><div class="kicker">Transaction screening</div></div>
+    <div class="type-row"><code>table head · 11/600</code><div class="kicker">Entity · Created time · Reason</div></div>
+    <div class="type-row"><code>mono · 13.5</code><div style="font-family:var(--font-mono)">first_name</div></div>
+
+    <h2 id="space">Spacing, radius, shadow</h2>
+    <div class="stack"><div class="space-row"><code>--space-1</code><div class="space-bar" style="width:12px"></div></div><div class="space-row"><code>--space-2</code><div class="space-bar" style="width:24px"></div></div><div class="space-row"><code>--space-3</code><div class="space-bar" style="width:36px"></div></div><div class="space-row"><code>--space-4</code><div class="space-bar" style="width:48px"></div></div><div class="space-row"><code>--space-5</code><div class="space-bar" style="width:60px"></div></div><div class="space-row"><code>--space-6</code><div class="space-bar" style="width:72px"></div></div><div class="space-row"><code>--space-8</code><div class="space-bar" style="width:96px"></div></div><div class="space-row"><code>--space-10</code><div class="space-bar" style="width:120px"></div></div><div class="space-row"><code>--space-12</code><div class="space-bar" style="width:144px"></div></div></div>
+    <div class="radius-row">
+      <div class="radius-box" style="border-radius:6px">6</div>
+      <div class="radius-box" style="border-radius:8px">8</div>
+      <div class="radius-box" style="border-radius:12px">12</div>
+      <div class="radius-box" style="border-radius:999px">pill</div>
+    </div>
+    <p class="muted">Badges use 6px, controls 8px, cards 12px. Product panels are flat; <code>--shadow-sm</code> and <code>--shadow-md</code> are there when a menu or popover needs lift. The design toggle uses <code>--shadow-toggle</code>.</p>
+    <div class="shadow-row">
+      <div class="shadow-box" style="box-shadow:var(--shadow-sm);border-radius:8px">sm</div>
+      <div class="shadow-box" style="box-shadow:var(--shadow-md);border-radius:12px">md</div>
+    </div>
+
+    <h2 id="icons">Icons</h2>
+    <p class="lede">Inline sprite, Lucide-style strokes. In any page that includes the sprite from the template:</p>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-search&quot;&gt;&lt;/use&gt;&lt;/svg&gt;</code></pre>
+</div>
+    <div class="icon-grid"><div><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span>i-search</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>i-alert</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg><span>i-briefcase</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>i-user</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span>i-users</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-trend"></use></svg><span>i-trend</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>i-grid</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg><span>i-list</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>i-file</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>i-shield</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg><span>i-upload</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg><span>i-eye</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg><span>i-settings</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg><span>i-chevron-down</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>i-chevron-right</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span>i-plus</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span>i-refresh</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>i-play</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-square"></use></svg><span>i-square</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg><span>i-message</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>i-clipboard</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>i-chart</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-scroll"></use></svg><span>i-scroll</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg><span>i-pencil</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg><span>i-inbox</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-arrow-in"></use></svg><span>i-arrow-in</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-arrow-out"></use></svg><span>i-arrow-out</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-repeat"></use></svg><span>i-repeat</span></div><div><svg class="icon" aria-hidden="true"><use href="#i-scan"></use></svg><span>i-scan</span></div></div>
+
+    <h2 id="shell">App shell</h2>
+    <p class="lede">Dark sidebar under a full-width top bar. Platform and Bridge swap the navigation. The wordmark picks up the Bridge lockup when Bridge is selected. Copy <code>prototypes/_template.html</code> rather than rebuilding the chrome.</p>
+    <div class="shell-frame"><iframe src="prototypes/_template.html" title="App shell template"></iframe></div>
+    <h3>Sidebar pieces</h3>
+    <div class="stage"><div class="demo-sidebar">
+  <button class="org-switcher" type="button"><span class="org-switcher__name">SendSmart Financial</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-square"></use></svg></button>
+  <div class="segmented segmented--dark" role="radiogroup" aria-label="Product sample">
+    <label class="segmented__opt"><input type="radio" name="docs-product" value="platform" checked><span class="segmented__text">Platform</span></label>
+    <label class="segmented__opt"><input type="radio" name="docs-product" value="bridge"><span class="segmented__text">Bridge</span></label>
+  </div>
+  <label class="sidebar-search"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" placeholder="Search menu..." aria-label="Search menu sample"></label>
+  <a class="nav__link is-active" href="#"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span class="nav__label">Alerts</span><span class="nav__count">3</span></a>
+  <a class="nav__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg><span class="nav__label">Cases</span></a>
+  <a class="nav__link" href="#"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span class="nav__label">Entity Search</span><svg class="icon icon--sm nav__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></a>
+  <div class="sidebar__foot">
+    <button class="user-menu" type="button"><span class="avatar avatar--green">HW</span><span class="user-menu__name">Howard Wolowitz</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+  </div>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;button class=&quot;org-switcher&quot; type=&quot;button&quot;&gt;
+  &lt;span class=&quot;org-switcher__name&quot;&gt;SendSmart Financial&lt;/span&gt;
+  &lt;svg class=&quot;icon icon--sm&quot;&gt;&lt;use href=&quot;#i-square&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;a class=&quot;nav__link is-active&quot; href=&quot;alerts.html&quot; aria-current=&quot;page&quot;&gt;
+  &lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#i-alert&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;span class=&quot;nav__label&quot;&gt;Alerts&lt;/span&gt;
+  &lt;span class=&quot;nav__count&quot;&gt;3&lt;/span&gt;
+&lt;/a&gt;
+&lt;button class=&quot;user-menu&quot; type=&quot;button&quot;&gt;
+  &lt;span class=&quot;avatar avatar--green&quot;&gt;HW&lt;/span&gt;
+  &lt;span class=&quot;user-menu__name&quot;&gt;Howard Wolowitz&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+</div>
+    <h3>Top bar and in-page breadcrumb</h3>
+    <div class="stage" style="background:#fff">
+      <div class="design-switch" style="justify-content:flex-end">
+        <span>Design:</span>
+        <div class="pills" role="radiogroup" aria-label="Design sample 2">
+          <label class="pills__opt"><input type="radio" name="docs-design-2" checked><span>Current</span></label>
+          <label class="pills__opt"><input type="radio" name="docs-design-2"><span>Concept v2</span></label>
+        </div>
+      </div>
+      <div style="margin-top:16px"><nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="#">Configuration</a><span aria-hidden="true">/</span><span class="breadcrumb__current">Schemas</span>
+</nav></div>
+    </div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;nav class=&quot;breadcrumb&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Configuration&lt;/a&gt;
+  &lt;span aria-hidden=&quot;true&quot;&gt;/&lt;/span&gt;
+  &lt;span class=&quot;breadcrumb__current&quot;&gt;Schemas&lt;/span&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+    <h2 id="buttons">Buttons</h2>
+    <p class="lede">Primary is the blue fill. Secondary is the outlined action used on Alerts. Dark is the search action. Icon buttons sit in a card header.</p>
+    <div class="stage"><div class="row-gap">
+  <button class="btn btn--primary" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pencil"></use></svg> New Investigation</button>
+  <button class="btn btn--secondary" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-upload"></use></svg> Export</button>
+  <button class="btn btn--secondary" type="button">Edit filter</button>
+  <button class="btn btn--secondary" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"></use></svg> New filter</button>
+  <button class="btn btn--dark" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg> Search</button>
+  <button class="icon-btn" type="button" aria-label="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;button class=&quot;btn btn--primary&quot; type=&quot;button&quot;&gt;
+  &lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-pencil&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  New Investigation
+&lt;/button&gt;
+&lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot;&gt;
+  &lt;svg class=&quot;icon icon--sm&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-upload&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  Export
+&lt;/button&gt;
+&lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot;&gt;Edit filter&lt;/button&gt;
+&lt;button class=&quot;btn btn--dark&quot; type=&quot;button&quot;&gt;Search&lt;/button&gt;
+&lt;button class=&quot;icon-btn&quot; type=&quot;button&quot; aria-label=&quot;Refresh&quot;&gt;
+  &lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-refresh&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</div>
+
+    <h2 id="tabs">Tabs</h2>
+    <p class="lede">Radios inside <code>.tabs</code> show the matching panel with no JavaScript. The first panel is child 2 of <code>.tabs</code> (the bar is child 1). Up to six tabs. For a static tab, add <code>is-active</code> on the tab and on <code>.tabs__panel</code>.</p>
+    <div class="stage" style="background:#fff"><div class="tabs">
+  <div class="tabs__bar" role="tablist">
+    <label class="tabs__tab"><input type="radio" name="docs-tabs" checked><span>General</span></label>
+    <label class="tabs__tab"><input type="radio" name="docs-tabs"><span>Screening</span></label>
+    <label class="tabs__tab"><input type="radio" name="docs-tabs"><span>Monitoring</span></label>
+    <label class="tabs__tab"><input type="radio" name="docs-tabs"><span>Risk</span></label>
+  </div>
+  <div class="tabs__panel"><p class="muted">General settings for the tenant.</p></div>
+  <div class="tabs__panel"><p class="muted">Screening flows for transactions and persons.</p></div>
+  <div class="tabs__panel"><p class="muted">Scenario categories, typologies, and monitoring inputs.</p></div>
+  <div class="tabs__panel"><p class="muted">Risk scores and thresholds.</p></div>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;div class=&quot;tabs&quot;&gt;
+  &lt;div class=&quot;tabs__bar&quot;&gt;
+    &lt;label class=&quot;tabs__tab&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cfg&quot; checked&gt;&lt;span&gt;Screening&lt;/span&gt;&lt;/label&gt;
+    &lt;label class=&quot;tabs__tab&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cfg&quot;&gt;&lt;span&gt;Monitoring&lt;/span&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot;&gt;Screening content&lt;/div&gt;
+  &lt;div class=&quot;tabs__panel&quot;&gt;Monitoring content&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+    <h2 id="controls">Segmented control, fields, filter bar</h2>
+    <div class="stage"><div class="row-gap">
+  <div class="segmented" role="radiogroup" aria-label="Direction">
+    <label class="segmented__opt"><input type="radio" name="docs-dir" checked><span class="segmented__text">All</span></label>
+    <label class="segmented__opt"><input type="radio" name="docs-dir"><span class="segmented__text">Incoming</span></label>
+    <label class="segmented__opt"><input type="radio" name="docs-dir"><span class="segmented__text">Outgoing</span></label>
+  </div>
+  <div class="pills" role="radiogroup" aria-label="Design sample">
+    <label class="pills__opt"><input type="radio" name="docs-design" checked><span>Current</span></label>
+    <label class="pills__opt"><input type="radio" name="docs-design"><span>Concept v2</span></label>
+  </div>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;div class=&quot;segmented&quot; role=&quot;radiogroup&quot; aria-label=&quot;Direction&quot;&gt;
+  &lt;label class=&quot;segmented__opt&quot;&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;direction&quot; checked&gt;
+    &lt;span class=&quot;segmented__text&quot;&gt;All&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;segmented__opt&quot;&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;direction&quot;&gt;
+    &lt;span class=&quot;segmented__text&quot;&gt;Incoming&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+</div>
+    <div class="stage stage--plain"><div class="card"><div class="card__body">
+  <div class="filters">
+    <div class="field field--auto">
+      <span class="field__label">Direction</span>
+      <div class="segmented" role="radiogroup" aria-label="Direction filter">
+        <label class="segmented__opt"><input type="radio" name="f-dir" checked><span class="segmented__text">All</span></label>
+        <label class="segmented__opt"><input type="radio" name="f-dir"><span class="segmented__text">Incoming</span></label>
+        <label class="segmented__opt"><input type="radio" name="f-dir"><span class="segmented__text">Outgoing</span></label>
+      </div>
+    </div>
+    <label class="field"><span class="field__label">Category</span>
+      <select class="select"><option>All</option><option>Fraud</option><option>Sanction hit</option><option>Money laundering</option></select>
+    </label>
+    <label class="field"><span class="field__label">Status</span>
+      <select class="select"><option>All</option><option>Pending</option><option>Closed</option></select>
+    </label>
+    <label class="field"><span class="field__label">Properties</span>
+      <select class="select"><option>All</option><option>Urgent</option></select>
+    </label>
+  </div>
+  <div class="toolbar">
+    <label class="search search--grow"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" placeholder="Search investigations..." aria-label="Search investigations"></label>
+    <select class="select" style="max-width:160px" aria-label="Date range"><option>Last 30 days</option><option>Last 7 days</option><option>All time</option></select>
+    <button class="btn btn--dark" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg> Search</button>
+  </div>
+</div></div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;div class=&quot;filter-block&quot;&gt;
+  &lt;div class=&quot;filter-block__label&quot;&gt;Select filter&lt;/div&gt;
+  &lt;div class=&quot;filter-block__row&quot;&gt;
+    &lt;select class=&quot;select&quot; aria-label=&quot;Select filter&quot;&gt;
+      &lt;option&gt;1. All open alerts (6)&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;a class=&quot;link&quot; href=&quot;#&quot;&gt;Show filter conditions&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;label class=&quot;search&quot;&gt;
+  &lt;svg class=&quot;icon icon--sm&quot;&gt;&lt;use href=&quot;#i-search&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;input type=&quot;search&quot; placeholder=&quot;Search investigations...&quot;&gt;
+&lt;/label&gt;</code></pre>
+</div>
+
+    <h2 id="table">Data table</h2>
+    <p class="lede">Two-line cells use a kicker, a title, and muted detail. Entity names are links with a person icon. Direction cells use <code>.dir</code>.</p>
+    <div class="stage stage--plain"><div class="card">
+  <header class="card__header"><h2 style="font:inherit;margin:0">Open items</h2></header>
+  <div class="table-scroll"><table class="table">
+    <thead><tr><th></th><th>Entity</th><th>Created time</th><th>Reason</th><th>Status</th><th>Assignee</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><input class="check" type="checkbox" aria-label="Select row"></td>
+        <td><div class="entity"><svg class="icon entity__icon" aria-hidden="true"><use href="#i-user"></use></svg><div><a class="entity__name" href="#">Kristjan Saar</a><div class="entity__id">TX-554188</div></div></div></td>
+        <td>Nov 10, 09:12</td>
+        <td><div class="cell__kicker">Transaction screening</div><div class="cell__title">US OFAC sanctions</div><div class="cell__meta">99% Hassan Bahadiri — Hassan Bahadori</div></td>
+        <td><span class="badge badge--new">New</span></td>
+        <td><button class="assign" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-user"></use></svg><span class="assign__name">Assign</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button></td>
+      </tr>
+      <tr>
+        <td><input class="check" type="checkbox" aria-label="Select direction"></td>
+        <td><span class="dir"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-in"></use></svg> In</span></td>
+        <td>Nov 04, 2026, 09:58</td>
+        <td><div class="cell__title">Fraud notification</div><div class="cell__meta">Potatobank</div></td>
+        <td><span class="badge badge--pending">Pending</span> <span class="badge badge--urgent">Urgent</span></td>
+        <td><button class="assign" type="button"><span class="avatar avatar--sm avatar--purple" aria-hidden="true">BR</span><span class="assign__name">Barbara</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button></td>
+      </tr>
+    </tbody>
+  </table></div>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;td&gt;
+  &lt;div class=&quot;cell__kicker&quot;&gt;Transaction screening&lt;/div&gt;
+  &lt;div class=&quot;cell__title&quot;&gt;US OFAC sanctions&lt;/div&gt;
+  &lt;div class=&quot;cell__meta&quot;&gt;99% Hassan Bahadiri — Hassan Bahadori&lt;/div&gt;
+&lt;/td&gt;
+&lt;td&gt;&lt;span class=&quot;dir&quot;&gt;&lt;svg class=&quot;icon icon--sm&quot;&gt;&lt;use href=&quot;#i-arrow-in&quot;&gt;&lt;/use&gt;&lt;/svg&gt; In&lt;/span&gt;&lt;/td&gt;</code></pre>
+</div>
+
+    <h2 id="badges">Status badges</h2>
+    <div class="stage"><div class="row-gap">
+  <span class="badge badge--new">New</span>
+  <span class="badge badge--pending">Pending</span>
+  <span class="badge badge--closed">Closed</span>
+  <span class="badge badge--completed">Completed</span>
+  <span class="badge badge--urgent">Urgent</span>
+  <span class="badge badge--errors">Completed with 3 errors</span>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;span class=&quot;badge badge--new&quot;&gt;New&lt;/span&gt;
+&lt;span class=&quot;badge badge--pending&quot;&gt;Pending&lt;/span&gt;
+&lt;span class=&quot;badge badge--closed&quot;&gt;Closed&lt;/span&gt;
+&lt;span class=&quot;badge badge--completed&quot;&gt;Completed&lt;/span&gt;
+&lt;span class=&quot;badge badge--urgent&quot;&gt;Urgent&lt;/span&gt;
+&lt;span class=&quot;badge badge--errors&quot;&gt;Completed with 3 errors&lt;/span&gt;</code></pre>
+</div>
+
+    <h2 id="assignee">Assignee</h2>
+    <div class="stage"><div class="row-gap">
+  <button class="assign" type="button"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-user"></use></svg><span class="assign__name">Assign</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+  <button class="assign" type="button"><span class="avatar avatar--sm avatar--brown" aria-hidden="true">LH</span><span class="assign__name">Leonard Hofstadter</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+  <button class="assign" type="button"><span class="avatar avatar--sm avatar--purple" aria-hidden="true">BR</span><span class="assign__name">Barbara Ruiz</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+  <button class="assign" type="button"><span class="avatar avatar--sm avatar--slate" aria-hidden="true">RK</span><span class="assign__name">Raj Koothrappali</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;button class=&quot;assign&quot; type=&quot;button&quot;&gt;
+  &lt;svg class=&quot;icon icon--sm&quot;&gt;&lt;use href=&quot;#i-user&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;span class=&quot;assign__name&quot;&gt;Assign&lt;/span&gt;
+  &lt;svg class=&quot;icon icon--sm&quot;&gt;&lt;use href=&quot;#i-chevron-down&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button class=&quot;assign&quot; type=&quot;button&quot;&gt;
+  &lt;span class=&quot;avatar avatar--sm avatar--brown&quot;&gt;LH&lt;/span&gt;
+  &lt;span class=&quot;assign__name&quot;&gt;Leonard Hofstadter&lt;/span&gt;
+  &lt;svg class=&quot;icon icon--sm&quot;&gt;&lt;use href=&quot;#i-chevron-down&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+</div>
+
+    <h2 id="cards">Cards and feature cards</h2>
+    <div class="stage"><div class="grid-2">
+  <a class="feature-card" href="#">
+  <div class="feature-card__art"><svg class="feature-card__waves" viewBox="0 0 360 128" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 34c60-18 100 18 150 6s90-28 150-8 70 18 90 8"/><path d="M-10 54c60-16 100 16 150 4s90-26 150-6 70 16 90 6"/><path d="M-10 74c60-14 100 14 150 2s90-22 150-4 70 14 90 4"/><path d="M-10 94c60-12 100 12 150 0s90-18 150-2 70 12 90 2"/><path d="M-10 114c60-10 100 10 150-2s90-16 150 0 70 10 90 0"/></svg><svg class="icon feature-card__glyph" aria-hidden="true"><use href="#i-repeat"></use></svg></div>
+  <div class="feature-card__body"><h3>Transaction Screening Flows</h3><p>Implement screening logic for transaction data with screened fields, goodlisting, matching types, and lists per segment.</p></div>
+</a>
+  <a class="feature-card" href="#">
+  <div class="feature-card__art"><svg class="feature-card__waves" viewBox="0 0 360 128" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 34c60-18 100 18 150 6s90-28 150-8 70 18 90 8"/><path d="M-10 54c60-16 100 16 150 4s90-26 150-6 70 16 90 6"/><path d="M-10 74c60-14 100 14 150 2s90-22 150-4 70 14 90 4"/><path d="M-10 94c60-12 100 12 150 0s90-18 150-2 70 12 90 2"/><path d="M-10 114c60-10 100 10 150-2s90-16 150 0 70 10 90 0"/></svg><svg class="icon feature-card__glyph" aria-hidden="true"><use href="#i-users"></use></svg></div>
+  <div class="feature-card__body"><h3>Person Screening Flows</h3><p>Implement screening logic for person data with screened fields, matching types, lists, and list groups for each segment.</p></div>
+</a>
+</div>
+<div class="grid-3 mt-6">
+  <a class="feature-card" href="#">
+  <div class="feature-card__art"><svg class="feature-card__tiles" viewBox="0 0 360 128" aria-hidden="true"><rect x="78" y="22" width="26" height="26" rx="3" fill="#e4edf9"/><rect x="108" y="22" width="26" height="26" rx="3" fill="#d3e2f7"/><rect x="138" y="22" width="26" height="26" rx="3" fill="#eaf1fb"/><rect x="168" y="22" width="26" height="26" rx="3" fill="#c5d7f4"/><rect x="198" y="22" width="26" height="26" rx="3" fill="#e7eef8"/><rect x="78" y="52" width="26" height="26" rx="3" fill="#d7e4f8"/><rect x="108" y="52" width="26" height="26" rx="3" fill="#f4f7fc"/><rect x="138" y="52" width="26" height="26" rx="3" fill="#c9daf5"/><rect x="168" y="52" width="26" height="26" rx="3" fill="#e3ecf9"/><rect x="198" y="52" width="26" height="26" rx="3" fill="#d0e0f6"/><rect x="78" y="82" width="26" height="26" rx="3" fill="#eaf1fb"/><rect x="108" y="82" width="26" height="26" rx="3" fill="#c5d7f4"/><rect x="138" y="82" width="26" height="26" rx="3" fill="#e4edf9"/><rect x="168" y="82" width="26" height="26" rx="3" fill="#d7e4f8"/><rect x="198" y="82" width="26" height="26" rx="3" fill="#f7f9fd"/></svg><svg class="icon feature-card__glyph" aria-hidden="true"><use href="#i-scan"></use></svg></div>
+  <div class="feature-card__body"><h3>Screened fields</h3><p>Choose which person and transaction fields are compared to lists.</p></div>
+</a>
+  <a class="feature-card" href="#">
+  <div class="feature-card__art"><svg class="feature-card__tiles" viewBox="0 0 360 128" aria-hidden="true"><rect x="78" y="22" width="26" height="26" rx="3" fill="#e4edf9"/><rect x="108" y="22" width="26" height="26" rx="3" fill="#d3e2f7"/><rect x="138" y="22" width="26" height="26" rx="3" fill="#eaf1fb"/><rect x="168" y="22" width="26" height="26" rx="3" fill="#c5d7f4"/><rect x="198" y="22" width="26" height="26" rx="3" fill="#e7eef8"/><rect x="78" y="52" width="26" height="26" rx="3" fill="#d7e4f8"/><rect x="108" y="52" width="26" height="26" rx="3" fill="#f4f7fc"/><rect x="138" y="52" width="26" height="26" rx="3" fill="#c9daf5"/><rect x="168" y="52" width="26" height="26" rx="3" fill="#e3ecf9"/><rect x="198" y="52" width="26" height="26" rx="3" fill="#d0e0f6"/><rect x="78" y="82" width="26" height="26" rx="3" fill="#eaf1fb"/><rect x="108" y="82" width="26" height="26" rx="3" fill="#c5d7f4"/><rect x="138" y="82" width="26" height="26" rx="3" fill="#e4edf9"/><rect x="168" y="82" width="26" height="26" rx="3" fill="#d7e4f8"/><rect x="198" y="82" width="26" height="26" rx="3" fill="#f7f9fd"/></svg><svg class="icon feature-card__glyph" aria-hidden="true"><use href="#i-scan"></use></svg></div>
+  <div class="feature-card__body"><h3>List groups</h3><p>Create and manage Dow Jones, sanctions, and internal list groups.</p></div>
+</a>
+  <a class="feature-card" href="#">
+  <div class="feature-card__art"><svg class="feature-card__tiles" viewBox="0 0 360 128" aria-hidden="true"><rect x="78" y="22" width="26" height="26" rx="3" fill="#e4edf9"/><rect x="108" y="22" width="26" height="26" rx="3" fill="#d3e2f7"/><rect x="138" y="22" width="26" height="26" rx="3" fill="#eaf1fb"/><rect x="168" y="22" width="26" height="26" rx="3" fill="#c5d7f4"/><rect x="198" y="22" width="26" height="26" rx="3" fill="#e7eef8"/><rect x="78" y="52" width="26" height="26" rx="3" fill="#d7e4f8"/><rect x="108" y="52" width="26" height="26" rx="3" fill="#f4f7fc"/><rect x="138" y="52" width="26" height="26" rx="3" fill="#c9daf5"/><rect x="168" y="52" width="26" height="26" rx="3" fill="#e3ecf9"/><rect x="198" y="52" width="26" height="26" rx="3" fill="#d0e0f6"/><rect x="78" y="82" width="26" height="26" rx="3" fill="#eaf1fb"/><rect x="108" y="82" width="26" height="26" rx="3" fill="#c5d7f4"/><rect x="138" y="82" width="26" height="26" rx="3" fill="#e4edf9"/><rect x="168" y="82" width="26" height="26" rx="3" fill="#d7e4f8"/><rect x="198" y="82" width="26" height="26" rx="3" fill="#f7f9fd"/></svg><svg class="icon feature-card__glyph" aria-hidden="true"><use href="#i-list"></use></svg></div>
+  <div class="feature-card__body"><h3>Custom lists</h3><p>Define and maintain custom lists, and manage their records.</p></div>
+</a>
+</div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;a class=&quot;feature-card&quot; href=&quot;#&quot;&gt;
+  &lt;div class=&quot;feature-card__art&quot;&gt;
+    &lt;svg class=&quot;icon feature-card__glyph&quot;&gt;&lt;use href=&quot;#i-repeat&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;feature-card__body&quot;&gt;
+    &lt;h3&gt;Transaction Screening Flows&lt;/h3&gt;
+    &lt;p&gt;Screened fields, goodlisting, matching types, and lists per segment.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+&lt;section class=&quot;card&quot;&gt;
+  &lt;header class=&quot;card__header&quot;&gt;
+    1. All open alerts
+    &lt;div class=&quot;card__tools&quot;&gt;
+      &lt;button class=&quot;icon-btn&quot; type=&quot;button&quot; aria-label=&quot;Refresh&quot;&gt;…&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;card__body&quot;&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+    <h2 id="dropzone">Dropzone and upload history</h2>
+    <div class="stage"><section class="card">
+  <div class="card__body">
+    <div class="grid-2">
+      <label class="field"><span class="field__label">Schema</span>
+        <select class="select"><option>Person</option><option>Transaction</option></select>
+      </label>
+      <label class="field"><span class="field__label">Mapping</span>
+        <select class="select"><option>Default CSV mapping</option></select>
+      </label>
+    </div>
+    <div class="dropzone mt-6">
+      <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+      <div class="dropzone__title">Drop a CSV file here or click to choose</div>
+      <p class="dropzone__hint">Rows are validated against the Person schema. API upload is recommended for production.</p>
+    </div>
+  </div>
+</section>
+<section class="card mt-6">
+  <header class="card__header">Upload history</header>
+  <table class="table table--compact">
+    <thead><tr><th>File</th><th>Schema</th><th>Size</th><th>Uploaded</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="file-name"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"></use></svg> persons_2026-11-09.csv</span></td>
+        <td>Person</td><td>1,204 rows</td><td>Nov 09, 2026, 07:00</td>
+        <td><span class="badge badge--completed">Completed</span></td>
+      </tr>
+      <tr>
+        <td><span class="file-name"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"></use></svg> transactions_2026-11-09.csv</span></td>
+        <td>Transaction</td><td>18,532 rows</td><td>Nov 09, 2026, 07:04</td>
+        <td><span class="badge badge--errors">Completed with 3 errors</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;div class=&quot;dropzone&quot;&gt;
+  &lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#i-upload&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;div class=&quot;dropzone__title&quot;&gt;Drop a CSV file here or click to choose&lt;/div&gt;
+  &lt;p class=&quot;dropzone__hint&quot;&gt;Rows are validated against the Person schema.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+    <h2 id="schema">Schema table</h2>
+    <div class="stage">
+      <div class="grid-2">
+        <section class="card">
+  <header class="card__header">Person schema</header>
+  <table class="schema"><tbody><tr><th>id</th><td><span class="schema__type">String</span> <span class="req">· required</span></td></tr><tr><th>type</th><td><span class="schema__type">String</span> <span class="req">· required</span></td></tr><tr><th>first_name</th><td><span class="schema__type">String</span></td></tr><tr><th>last_name</th><td><span class="schema__type">String</span></td></tr><tr><th>company_name</th><td><span class="schema__type">String</span></td></tr><tr><th>dob</th><td><span class="schema__type">Date</span></td></tr><tr><th>country</th><td><span class="schema__type">String</span></td></tr><tr><th>id_number</th><td><span class="schema__type">String</span></td></tr><tr><th>email</th><td><span class="schema__type">String</span></td></tr><tr><th>phone</th><td><span class="schema__type">String</span></td></tr><tr><th>address</th><td><span class="schema__type">String</span></td></tr><tr><th>activity</th><td><span class="schema__type">String</span></td></tr></tbody></table>
+</section><section class="card">
+  <header class="card__header">Transaction schema</header>
+  <table class="schema"><tbody><tr><th>id</th><td><span class="schema__type">String</span> <span class="req">· required</span></td></tr><tr><th>person_id</th><td><span class="schema__type">String</span> <span class="req">· required</span></td></tr><tr><th>direction</th><td><span class="schema__type">String</span> <span class="req">· required</span></td></tr><tr><th>type</th><td><span class="schema__type">String</span> <span class="req">· required</span></td></tr><tr><th>amount</th><td><span class="schema__type">Number</span> <span class="req">· required</span></td></tr><tr><th>currency</th><td><span class="schema__type">String</span></td></tr><tr><th>sender_name</th><td><span class="schema__type">String</span></td></tr><tr><th>sender_account</th><td><span class="schema__type">String</span></td></tr><tr><th>receiver_name</th><td><span class="schema__type">String</span></td></tr><tr><th>receiver_account</th><td><span class="schema__type">String</span></td></tr><tr><th>receiver_country</th><td><span class="schema__type">String</span></td></tr><tr><th>reference</th><td><span class="schema__type">String</span></td></tr><tr><th>timestamp</th><td><span class="schema__type">Date</span></td></tr></tbody></table>
+</section>
+      </div>
+    </div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;section class=&quot;card&quot;&gt;
+  &lt;header class=&quot;card__header&quot;&gt;Person schema&lt;/header&gt;
+  &lt;table class=&quot;schema&quot;&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th&gt;id&lt;/th&gt;
+        &lt;td&gt;&lt;span class=&quot;schema__type&quot;&gt;String&lt;/span&gt; &lt;span class=&quot;req&quot;&gt;· required&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th&gt;first_name&lt;/th&gt;
+        &lt;td&gt;&lt;span class=&quot;schema__type&quot;&gt;String&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+    <h2 id="empty">Empty state</h2>
+    <div class="stage stage--plain"><div class="card"><div class="empty">
+  <div class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-inbox"></use></svg></div>
+  <h2 class="empty__title">No alerts match this filter</h2>
+  <p class="empty__text">Try another filter, or clear the search to see every open alert.</p>
+  <button class="btn btn--secondary" type="button">Clear filter</button>
+</div></div></div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;div class=&quot;empty&quot;&gt;
+  &lt;div class=&quot;empty__icon&quot;&gt;&lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#i-inbox&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;h2 class=&quot;empty__title&quot;&gt;No alerts match this filter&lt;/h2&gt;
+  &lt;p class=&quot;empty__text&quot;&gt;Try another filter, or clear the search.&lt;/p&gt;
+  &lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot;&gt;Clear filter&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+    <h2 id="layouts">Page header</h2>
+    <div class="stage" style="background:var(--color-bg)">
+      <header class="page-header">
+        <h1 class="page-title">Alerts</h1>
+        <div class="page-header__actions">
+          <button class="btn btn--secondary" type="button">Export</button>
+          <button class="btn btn--primary" type="button">New filter</button>
+        </div>
+      </header>
+    </div>
+    <div class="snippet">
+  <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+  <pre><code>&lt;header class=&quot;page-header&quot;&gt;
+  &lt;h1 class=&quot;page-title&quot;&gt;Alerts&lt;/h1&gt;
+  &lt;div class=&quot;page-header__actions&quot;&gt;
+    &lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot;&gt;Export&lt;/button&gt;
+    &lt;button class=&quot;btn btn--primary&quot; type=&quot;button&quot;&gt;New filter&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+</div>
+  </main>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const code = btn.closest(".snippet").querySelector("code").innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    } catch (e) {
+      btn.textContent = "Select to copy";
+    }
+  });
+});
+</script>
+</body>
+</html>

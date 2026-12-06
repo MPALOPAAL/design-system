@@ -1,0 +1,148 @@
+/* Salv / SendSmart design tokens
+   Sampled from the compliance product screenshots. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/inter-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/inter-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/inter-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Yellowtail";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/yellowtail-400.woff2") format("woff2");
+}
+
+:root {
+  /* Surfaces */
+  --color-sidebar: #2d2d3c;
+  --color-sidebar-raised: #454658;
+  --color-sidebar-inset: #22222e;
+  --color-sidebar-line: rgba(255, 255, 255, 0.08);
+  --color-sidebar-text: #ffffff;
+  --color-sidebar-muted: #c9cdd8;
+  --color-sidebar-faint: #8e93a3;
+  --color-sidebar-border: #56586c;
+
+  --color-bg: #f9fbfd;
+  --color-surface: #ffffff;
+  --color-topbar: #ffffff;
+  --color-topbar-border: #ececef;
+  --color-header-row: #fafbfd;
+
+  /* Lines */
+  --color-border: #e0e4eb;
+  --color-border-strong: #d6dce7;
+  --color-divider: #eaedf2;
+
+  /* Text */
+  --color-text: #1a263b;
+  --color-text-secondary: #5f6777;
+  --color-text-muted: #8b93a1;
+  --color-text-topbar: #6b6b75;
+  --color-text-topbar-strong: #18181b;
+
+  /* Brand / actions */
+  --color-primary: #5078d7;
+  --color-primary-hover: #3f66c2;
+  --color-primary-text: #ffffff;
+  --color-link: #5078d7;
+  --color-focus: rgba(80, 120, 215, 0.18);
+
+  /* Status */
+  --color-new-bg: #eaeffa;
+  --color-new-fg: #5078d7;
+  --color-pending-bg: #fdf3d9;
+  --color-pending-fg: #805c1c;
+  --color-closed-bg: #e7f4ec;
+  --color-closed-fg: #489163;
+  --color-urgent-bg: #f8e4e2;
+  --color-urgent-fg: #a03834;
+  --color-errors-bg: #fdf3d9;
+  --color-errors-fg: #906c20;
+
+  /* Avatars */
+  --avatar-green: #486a51;
+  --avatar-brown: #675040;
+  --avatar-purple: #483868;
+  --avatar-slate: #405068;
+  --avatar-navy: #2c3a50;
+
+  /* Illustration */
+  --color-art-line: #d4e0f4;
+  --color-art-tile: #d7e3f8;
+  --color-art-tile-strong: #b9cef3;
+  --color-art-ink: #4870d8;
+
+  /* Type */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-logo: "Yellowtail", "Segoe Script", cursive;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-3xl: 28px;
+
+  --leading-tight: 1.25;
+  --leading-body: 1.45;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Shadow — panels in the product are flat; these are for menus and toggles */
+  --shadow-sm: 0 1px 2px rgba(26, 38, 59, 0.06);
+  --shadow-md: 0 8px 24px rgba(26, 38, 59, 0.1);
+  --shadow-toggle: 0 1px 2px rgba(24, 24, 27, 0.12);
+
+  /* Shell */
+  --topbar-height: 42px;
+  --sidebar-width: 240px;
+  --control-height: 38px;
+}
