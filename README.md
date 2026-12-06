@@ -6,6 +6,8 @@ Catalogue: https://mpalopaal.github.io/design-system/
 
 Alerts screen: https://mpalopaal.github.io/design-system/prototypes/alerts.html
 
+Configuration: https://mpalopaal.github.io/design-system/prototypes/configuration.html
+
 ## Make a new prototype
 
 1. Copy `prototypes/_template.html` to `prototypes/your-view.html`.
@@ -31,6 +33,7 @@ Platform / Bridge in the sidebar swaps the nav and shows the Bridge wordmark. Cu
 | `index.html` | Documentation, with live examples and copy-paste snippets |
 | `prototypes/_template.html` | Blank shell to copy |
 | `prototypes/alerts.html` | Alerts list built only from the system |
+| `prototypes/configuration.html` | Configuration, with compact setup cards |
 | `fonts/` | Inter and Yellowtail, SIL Open Font License |
 
 Colors and type were sampled from the product screenshots: dark sidebar `#2d2d3c`, page `#f9fbfd`, primary blue `#5078d7`, and the status chips for New, Pending, Closed, Completed, Urgent, and Completed with errors.

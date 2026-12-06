@@ -69,6 +69,7 @@
     <a class="docs-brand" href="#top"><span class="brand-mark">salv</span></a>
     <div class="docs-links">
       <a class="btn btn--primary" href="prototypes/alerts.html">Alerts prototype</a>
+      <a class="btn btn--secondary" href="prototypes/configuration.html">Configuration</a>
       <a class="btn btn--secondary" href="prototypes/_template.html">Blank template</a>
     </div>
     <div class="docs-kicker">Foundations</div>
@@ -85,6 +86,7 @@
     <a class="jump" href="#badges">Status badges</a>
     <a class="jump" href="#assignee">Assignee</a>
     <a class="jump" href="#cards">Cards</a>
+    <a class="jump" href="#setup">Setup cards</a>
     <a class="jump" href="#dropzone">Dropzone</a>
     <a class="jump" href="#schema">Schema table</a>
     <a class="jump" href="#empty">Empty state</a>
@@ -94,6 +96,7 @@
     <p class="lede">Tokens and components taken from the SendSmart compliance screens. Pages are static HTML and CSS, so a new prototype is a copied file you can open on GitHub Pages with no build.</p>
     <div class="callout">
       <a class="btn btn--primary" href="prototypes/alerts.html">Open the Alerts screen</a>
+      <a class="btn btn--secondary" href="prototypes/configuration.html">Open Configuration</a>
       <a class="btn btn--secondary" href="prototypes/_template.html">Copy the blank shell</a>
     </div>
 
@@ -431,6 +434,84 @@
   &lt;div class=&quot;card__body&quot;&gt;…&lt;/div&gt;
 &lt;/section&gt;</code></pre>
 </div>
+
+    <h2 id="setup">Setup cards and stepper</h2>
+    <p class="lede">Use these when a settings page should say what something is for, whether it is ready, and what to do next. A 44px icon tile replaces a wide illustration. <code>setup-card--next</code> marks the step to do now. Pair it with a <code>.stepper</code> inside a card.</p>
+    <div class="stage">
+      <p class="page-intro" style="margin-top:0">Set up how Salv screens and monitors your customers and transactions.</p>
+      <section class="card" style="margin-top:12px">
+        <header class="card__header">Recommended setup</header>
+        <ol class="stepper">
+          <li class="stepper__item is-done"><span class="stepper__index">1</span><div><span class="stepper__label">Segments</span><span class="stepper__hint">4 ready</span></div></li>
+          <li class="stepper__item is-current"><span class="stepper__index">2</span><div><span class="stepper__label">Custom lists</span><span class="stepper__hint">Not set up</span></div></li>
+          <li class="stepper__item"><span class="stepper__index">3</span><div><span class="stepper__label">Screening flows</span><span class="stepper__hint">Turn matching on</span></div></li>
+          <li class="stepper__item"><span class="stepper__index">4</span><div><span class="stepper__label">Review</span><span class="stepper__hint">Check a sample payment</span></div></li>
+        </ol>
+      </section>
+      <div class="setup-grid" style="margin-top:12px">
+        <article class="setup-card setup-card--next">
+          <div class="setup-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></div>
+          <div class="setup-card__body">
+            <div class="setup-card__top">
+              <h3>Custom lists</h3>
+              <span class="badge badge--pending">Not set up yet</span>
+            </div>
+            <p class="setup-card__value">Screen against names your institution maintains itself.</p>
+            <p class="setup-card__task"><span class="setup-card__do">You do</span> Add records, then attach the list to a group.</p>
+            <div class="setup-card__actions"><a class="btn btn--primary" href="prototypes/configuration.html">Set up</a></div>
+          </div>
+        </article>
+        <article class="setup-card">
+          <div class="setup-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-repeat"></use></svg></div>
+          <div class="setup-card__body">
+            <div class="setup-card__top">
+              <h3>Transaction screening flows</h3>
+              <span class="badge badge--completed">3 flows active</span>
+            </div>
+            <p class="setup-card__value">Stop a payment when a party matches a sanctions list.</p>
+            <p class="setup-card__task"><span class="setup-card__do">You do</span> Choose fields, list groups, and matching rules.</p>
+            <div class="setup-card__actions"><a class="btn btn--secondary" href="prototypes/configuration.html">Manage</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="chips" style="margin-top:12px">
+        <span class="chip">Structuring</span>
+        <span class="chip">Money mule</span>
+        <span class="chip">Velocity</span>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="snippet__bar"><span>HTML</span><button type="button" data-copy>Copy</button></div>
+      <pre><code>&lt;ol class="stepper"&gt;
+  &lt;li class="stepper__item is-done"&gt;
+    &lt;span class="stepper__index"&gt;1&lt;/span&gt;
+    &lt;div&gt;
+      &lt;span class="stepper__label"&gt;Segments&lt;/span&gt;
+      &lt;span class="stepper__hint"&gt;4 ready&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="stepper__item is-current"&gt;
+    &lt;span class="stepper__index"&gt;2&lt;/span&gt;
+    &lt;div&gt;
+      &lt;span class="stepper__label"&gt;Custom lists&lt;/span&gt;
+      &lt;span class="stepper__hint"&gt;Not set up&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;article class="setup-card setup-card--next"&gt;
+  &lt;div class="setup-card__icon"&gt;&lt;svg class="icon"&gt;&lt;use href="#i-list"&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/div&gt;
+  &lt;div class="setup-card__body"&gt;
+    &lt;div class="setup-card__top"&gt;
+      &lt;h3&gt;Custom lists&lt;/h3&gt;
+      &lt;span class="badge badge--pending"&gt;Not set up yet&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class="setup-card__value"&gt;Screen against names you maintain.&lt;/p&gt;
+    &lt;p class="setup-card__task"&gt;&lt;span class="setup-card__do"&gt;You do&lt;/span&gt; Add records, then attach the list.&lt;/p&gt;
+    &lt;div class="setup-card__actions"&gt;&lt;a class="btn btn--primary" href="#"&gt;Set up&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;span class="chip"&gt;Money mule&lt;/span&gt;</code></pre>
+    </div>
 
     <h2 id="dropzone">Dropzone and upload history</h2>
     <div class="stage"><section class="card">
